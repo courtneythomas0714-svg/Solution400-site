@@ -1,0 +1,875 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Solution400 | High Cash Value Life Insurance + Term</title>
+  <meta name="description" content="Solution400 designs high cash value life insurance strategies and term coverage to help you build liquidity and protect your family." />
+  <meta name="theme-color" content="#9CAF88" />
+
+  <style>
+    :root{
+      /* Sage mood board palette */
+      --sage:#9CAF88;
+      --cream:#F5F3EF;
+      --char:#2F2F2F;
+      --brass:#B8A46A;
+      --clay:#C46A4A;
+
+      --bg: var(--cream);
+      --card:#FFFFFF;
+
+      --text: var(--char);
+      --muted: rgba(47,47,47,.75);
+      --line: rgba(47,47,47,.10);
+
+      --shadow: 0 18px 45px rgba(47,47,47,.10);
+      --radius:22px;
+      --radius2:16px;
+      --max:1120px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1000px 600px at 20% -10%, rgba(156,175,136,.30), transparent 60%),
+        radial-gradient(1000px 600px at 110% 20%, rgba(184,164,106,.18), transparent 55%),
+        var(--bg);
+      line-height:1.35;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 20px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter:saturate(180%) blur(12px);
+      background:rgba(245,243,239,.82);
+      border-bottom:1px solid var(--line);
+    }
+    .nav-inner{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; gap:10px; align-items:center; text-decoration:none;
+      font-weight:800;
+      letter-spacing:.2px;
+      white-space:nowrap;
+    }
+    .logo{
+      width:36px; height:36px; border-radius:12px;
+      background:linear-gradient(135deg, var(--sage), rgba(47,47,47,.96));
+      box-shadow:0 10px 25px rgba(156,175,136,.28);
+      display:grid; place-items:center;
+      color:white; font-size:14px;
+    }
+    .nav-links{display:flex; gap:10px; align-items:center}
+    .nav-links a{
+      text-decoration:none; color:var(--muted);
+      font-size:14px; padding:8px 10px; border-radius:999px;
+    }
+    .nav-links a:hover{background:rgba(156,175,136,.14); color:var(--text)}
+    @media (max-width: 920px){
+      .nav-links{display:none}
+    }
+
+    /* BUTTONS */
+    .btn{
+      appearance:none;
+      border:1px solid rgba(47,47,47,.18);
+      background:var(--char);
+      color:white;
+      padding:12px 16px;
+      border-radius:999px;
+      font-weight:750;
+      letter-spacing:.2px;
+      text-decoration:none;
+      display:inline-flex;
+      gap:10px;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 12px 30px rgba(47,47,47,.18);
+      transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+      cursor:pointer;
+      white-space:nowrap;
+    }
+    .btn:hover{transform:translateY(-1px); box-shadow:0 16px 38px rgba(47,47,47,.22)}
+    .btn:active{transform:translateY(0px)}
+    .btn.secondary{
+      background:white;
+      color:var(--text);
+      border:1px solid rgba(184,164,106,.55);
+      box-shadow:none;
+    }
+    .btn.secondary:hover{background:rgba(184,164,106,.10)}
+    .btn.sage{
+      background:var(--sage);
+      border-color:rgba(156,175,136,.35);
+      color:var(--char);
+      box-shadow:0 12px 30px rgba(156,175,136,.22);
+    }
+
+    /* HERO */
+    .hero{padding:44px 0 26px}
+    .grid-hero{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:22px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){
+      .grid-hero{grid-template-columns:1fr; gap:16px}
+    }
+    .kicker{
+      display:inline-flex; gap:8px; align-items:center;
+      padding:8px 12px; border-radius:999px;
+      background:rgba(156,175,136,.18);
+      border:1px solid rgba(156,175,136,.22);
+      color:var(--text);
+      font-weight:750;
+      font-size:13px;
+      width:max-content;
+    }
+    .dot{width:6px; height:6px; border-radius:99px; background: rgba(184,164,106,.75)}
+    h1{
+      margin:14px 0 10px;
+      font-size:52px;
+      line-height:1.05;
+      letter-spacing:-.9px;
+    }
+    @media (max-width: 520px){ h1{font-size:40px} }
+    .sub{
+      max-width:58ch;
+      font-size:18px;
+      color:var(--muted);
+      margin:0 0 18px;
+    }
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+    .micro{
+      margin-top:14px; color:var(--muted); font-size:13px;
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center;
+    }
+    .micro span{display:inline-flex; gap:8px; align-items:center}
+
+    /* CARDS */
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+    .card.pad{padding:18px}
+    .mini-title{
+      font-weight:800;
+      letter-spacing:.25px;
+      font-size:12px;
+      color:rgba(47,47,47,.82);
+      text-transform:uppercase;
+    }
+    .assess h3{
+      margin:8px 0 6px;
+      font-size:20px;
+      letter-spacing:-.2px;
+    }
+    .assess p{margin:0 0 12px; color:var(--muted); font-size:14px}
+    .list{
+      margin:0; padding:0; list-style:none;
+      display:grid; gap:10px;
+    }
+    .li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 12px;
+      border-radius:var(--radius2);
+      border:1px solid rgba(47,47,47,.10);
+      background:rgba(245,243,239,.55);
+    }
+    .check{
+      width:22px; height:22px; border-radius:999px;
+      background:rgba(156,175,136,.18);
+      border:1px solid rgba(156,175,136,.22);
+      display:grid; place-items:center;
+      color:var(--text);
+      flex:0 0 auto;
+      margin-top:1px;
+      font-weight:900;
+      font-size:12px;
+    }
+
+    /* SECTIONS */
+    section{padding:34px 0}
+    .section-title{
+      display:flex; align-items:flex-end; justify-content:space-between; gap:14px;
+      margin-bottom:14px;
+    }
+    .section-title h2{
+      margin:0;
+      font-size:30px;
+      letter-spacing:-.4px;
+    }
+    .section-title p{
+      margin:0;
+      color:var(--muted);
+      max-width:60ch;
+      font-size:15px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:14px;
+    }
+    @media (max-width: 920px){ .grid-3{grid-template-columns:1fr} }
+
+    .feature{
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.86);
+      box-shadow:0 10px 26px rgba(47,47,47,.06);
+    }
+    .feature h3{margin:10px 0 6px; font-size:18px}
+    .feature p{margin:0; color:var(--muted); font-size:14px}
+    .icon{
+      width:42px; height:42px;
+      border-radius:16px;
+      background:rgba(156,175,136,.18);
+      border:1px solid rgba(156,175,136,.22);
+      display:grid; place-items:center;
+      color:var(--text);
+      font-weight:900;
+    }
+
+    .two-col{
+      display:grid; grid-template-columns:1fr 1fr; gap:14px;
+      align-items:start;
+    }
+    @media (max-width: 920px){ .two-col{grid-template-columns:1fr} }
+
+    .table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background:white;
+    }
+    .table th, .table td{
+      padding:12px 12px;
+      border-bottom:1px solid rgba(47,47,47,.10);
+      vertical-align:top;
+      font-size:14px;
+    }
+    .table th{
+      text-align:left;
+      color:var(--muted);
+      font-weight:800;
+      background:rgba(245,243,239,.70);
+    }
+
+    .pill{
+      display:inline-flex; padding:6px 10px;
+      border-radius:999px;
+      background:rgba(156,175,136,.20);
+      color:var(--text);
+      border:1px solid rgba(156,175,136,.26);
+      font-weight:800;
+      font-size:12px;
+      letter-spacing:.2px;
+    }
+
+    .callout{
+      padding:18px;
+      border-radius:var(--radius);
+      border:1px solid rgba(156,175,136,.26);
+      background:linear-gradient(135deg, rgba(156,175,136,.22), rgba(184,164,106,.10));
+    }
+    .callout h3{margin:0 0 8px; font-size:18px}
+    .callout p{margin:0 0 12px; color:var(--muted); font-size:14px}
+
+    /* ABOUT */
+    .about-card{
+      display:grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    @media (max-width: 920px){ .about-card{grid-template-columns:1fr} }
+
+    .portrait{
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(47,47,47,.10);
+      background:rgba(255,255,255,.86);
+      box-shadow:0 10px 26px rgba(47,47,47,.06);
+      position:relative;
+      min-height:320px;
+    }
+    .portrait img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+    .portrait-badge{
+      position:absolute;
+      left:14px;
+      bottom:14px;
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(245,243,239,.85);
+      border:1px solid rgba(184,164,106,.40);
+      color:var(--text);
+      font-weight:850;
+      font-size:12px;
+      letter-spacing:.2px;
+      backdrop-filter: blur(10px);
+    }
+
+    .about-copy p{
+      margin:10px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+    .about-highlights{
+      margin-top:12px;
+      display:grid;
+      gap:10px;
+    }
+
+    /* FAQ */
+    .faq details{
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:rgba(255,255,255,.86);
+      padding:12px 14px;
+    }
+    .faq summary{
+      cursor:pointer;
+      font-weight:800;
+      list-style:none;
+    }
+    .faq summary::-webkit-details-marker{display:none}
+    .faq p{color:var(--muted); margin:10px 0 0; font-size:14px}
+
+    /* FORM */
+    form{display:grid; gap:10px}
+    label{font-size:12px; color:var(--muted); font-weight:800}
+    input, select, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(47,47,47,.16);
+      background:white;
+      outline:none;
+      font:inherit;
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      border-color:rgba(156,175,136,.80);
+      box-shadow:0 0 0 4px rgba(156,175,136,.18);
+    }
+    .form-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+    @media (max-width: 620px){ .form-row{grid-template-columns:1fr} }
+
+    /* FOOTER */
+    footer{
+      padding:26px 0 34px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+    }
+
+    /* REVEAL */
+    .fade-in{
+      opacity:0; transform:translateY(10px);
+      transition:opacity .5s ease, transform .5s ease;
+    }
+    .fade-in.show{opacity:1; transform:translateY(0)}
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="Solution400 Home">
+        <div class="logo">S4</div>
+        <div>Solution400</div>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#high-cash-value">High Cash Value</a>
+        <a href="#term">Term</a>
+        <a href="#compare">Compare</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact" class="btn sage" style="padding:10px 14px;">Schedule</a>
+      </nav>
+
+      <a href="#contact" class="btn sage" aria-label="Schedule Free Consultation">Schedule</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap grid-hero">
+        <div class="fade-in">
+          <div class="kicker">Sage-forward strategy <span class="dot"></span> Liquidity + Protection</div>
+          <h1>High cash value life insurance—designed for control.</h1>
+          <p class="sub">
+            Solution400 helps you build <strong>accessible cash value</strong> through properly structured
+            <strong>high cash value life insurance</strong>—while also securing smart <strong>term coverage</strong>
+            when you need maximum protection for a season of life.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn" href="#contact">Schedule Free Consultation</a>
+            <a class="btn secondary" href="#high-cash-value">How It Works</a>
+          </div>
+
+          <div class="micro">
+            <span><span class="dot"></span> Free Liquidity Assessment</span>
+            <span><span class="dot"></span> Term + conversion roadmap</span>
+            <span><span class="dot"></span> Existing policy review</span>
+          </div>
+        </div>
+
+        <aside class="card pad assess fade-in" aria-label="Free assessment card">
+          <div class="mini-title">Free Liquidity Assessment</div>
+          <h3>Find out if it fits.</h3>
+          <p>
+            In 15–20 minutes we’ll map your cash-flow, protection needs, and timeline—and show what a
+            liquidity-first high cash value design could look like.
+          </p>
+
+          <ul class="list">
+            <li class="li">
+              <div class="check">✓</div>
+              <div>
+                <strong>Clarity</strong><br>
+                <span style="color:var(--muted); font-size:13px;">Understand tradeoffs: cost, liquidity, timeline.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="check">✓</div>
+              <div>
+                <strong>Structure</strong><br>
+                <span style="color:var(--muted); font-size:13px;">Design principles that prioritize early cash value.</span>
+              </div>
+            </li>
+            <li class="li">
+              <div class="check">✓</div>
+              <div>
+                <strong>Roadmap</strong><br>
+                <span style="color:var(--muted); font-size:13px;">Term + conversion strategy if it fits your plan.</span>
+              </div>
+            </li>
+          </ul>
+
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn sage" href="#contact" style="width:100%;">Start Here</a>
+            <a class="btn secondary" href="#compare" style="width:100%;">See the Comparison</a>
+          </div>
+
+          <p style="margin:12px 0 0; font-size:12px; color:var(--muted);">
+            Educational conversation—no pressure, no obligation.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- HIGH CASH VALUE -->
+    <section id="high-cash-value">
+      <div class="wrap">
+        <div class="section-title fade-in">
+          <div>
+            <h2>What is High Cash Value Life Insurance?</h2>
+            <p>
+              High cash value life insurance is a strategy that uses a properly-designed permanent life insurance policy to build
+              <strong>accessible cash value</strong> you can borrow against—while maintaining long-term life insurance protection.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature fade-in">
+            <div class="icon">💧</div>
+            <h3>Liquidity you can use</h3>
+            <p>
+              Designed to emphasize early cash value so you can access capital for opportunities, emergencies,
+              business needs, or debt payoff plans—on your terms.
+            </p>
+          </div>
+          <div class="feature fade-in">
+            <div class="icon">🛡️</div>
+            <h3>Protection stays in place</h3>
+            <p>
+              You’re not choosing between “investing” and “insurance.” You’re building a foundation:
+              protection + a liquidity tool that can complement other assets.
+            </p>
+          </div>
+          <div class="feature fade-in">
+            <div class="icon">🧩</div>
+            <h3>Design matters</h3>
+            <p>
+              Outcomes depend on structure: premium allocation, riders (where appropriate),
+              and a strategy aligned to your time horizon—not one-size-fits-all.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col" style="margin-top:14px;">
+          <div class="callout fade-in">
+            <h3>Why “high cash value” is the point</h3>
+            <p>
+              Many permanent policies are built primarily for long-term death benefit accumulation.
+              A high cash value approach prioritizes <strong>liquidity</strong>—so your policy is a tool you can use,
+              not just something you “hope pays off later.”
+            </p>
+            <a class="btn secondary" href="#contact">Request a sample design</a>
+          </div>
+
+          <div class="card pad fade-in">
+            <div class="mini-title">How it works (simple)</div>
+            <ol style="margin:10px 0 0; padding-left:18px; color:var(--muted);">
+              <li style="margin:8px 0;"><strong>Fund</strong> the policy with a design aimed at building cash value efficiently.</li>
+              <li style="margin:8px 0;"><strong>Build</strong> cash value inside the policy over time.</li>
+              <li style="margin:8px 0;"><strong>Borrow</strong> against cash value when you need capital (policy loan).</li>
+              <li style="margin:8px 0;"><strong>Repay</strong> on a flexible schedule while staying protected.</li>
+            </ol>
+            <p style="margin:12px 0 0; font-size:12px; color:var(--muted);">
+              Note: policy loans accrue interest and can reduce cash value/death benefit if unmanaged.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TERM -->
+    <section id="term">
+      <div class="wrap">
+        <div class="section-title fade-in">
+          <div>
+            <h2>Where term insurance fits</h2>
+            <p>
+              Term can be an efficient way to secure a large death benefit for a set period—especially when
+              you’re protecting young kids, a mortgage, or income during peak earning years.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="feature fade-in">
+            <div class="icon">⏱️</div>
+            <h3>Best for temporary needs</h3>
+            <p>
+              Income replacement, mortgage protection, business obligations, and “bridge” coverage while your
+              long-term strategy develops.
+            </p>
+          </div>
+          <div class="feature fade-in">
+            <div class="icon">💰</div>
+            <h3>Low cost per coverage</h3>
+            <p>
+              Term often offers the most death benefit for the lowest premium—useful when coverage needs are high.
+            </p>
+          </div>
+          <div class="feature fade-in">
+            <div class="icon">🔁</div>
+            <h3>Conversion planning matters</h3>
+            <p>
+              The win is not just “buy term.” It’s building a plan to convert strategically if your health changes
+              or you want permanent coverage later.
+            </p>
+          </div>
+        </div>
+
+        <div class="callout fade-in" style="margin-top:14px;">
+          <h3>Term + high cash value can work together</h3>
+          <p>
+            Many clients use <strong>term</strong> to cover big protection needs now, while building a
+            <strong>high cash value permanent policy</strong> as a long-term foundation.
+          </p>
+          <a class="btn" href="#contact">Get a Term + Conversion Roadmap</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section id="about">
+      <div class="wrap">
+        <div class="section-title fade-in">
+          <div>
+            <h2>About Me</h2>
+            <p>
+              My mission is simple: help people take control of their lives by pairing the right protection with a strategy that supports confidence and freedom.
+            </p>
+          </div>
+        </div>
+
+        <div class="card pad about-card fade-in">
+          <div class="portrait" aria-label="About photo">
+            <img src="images/about.jpg" alt="Professional headshot" />
+            <div class="portrait-badge">Solution400 • Education-First</div>
+          </div>
+
+          <div class="about-copy">
+            <div class="mini-title">My story</div>
+            <p>
+              My passion for helping people take control of their lives has been the driving force throughout my career.
+              Originally from Alabama, my journey has been anything but traditional. I proudly served in the U.S. Navy,
+              an experience that taught me discipline and resilience that has been foundational in achieving my aspirations.
+            </p>
+            <p>
+              After my service, I dedicated several years to working in the mental health field with youth, where I witnessed
+              firsthand how financial stress can deeply impact families and future opportunities.
+            </p>
+            <p>
+              Later, as a personal trainer, I focused on helping people build physical strength and confidence—but I realized
+              that true empowerment also required financial security. That realization led me to life insurance, where I now
+              combine my life experiences to educate, support, and serve individuals and families—especially those who may have
+              been overlooked by traditional financial systems.
+            </p>
+            <p>
+              My mission is to provide life insurance solutions that fit <strong>your needs</strong>, <strong>your values</strong>,
+              and <strong>your vision for the future</strong>.
+            </p>
+
+            <div class="about-highlights">
+              <div class="li">
+                <div class="check">✓</div>
+                <div><strong>Education first</strong><br><span style="color:var(--muted); font-size:13px;">Clear explanations, no pressure, and full transparency.</span></div>
+              </div>
+              <div class="li">
+                <div class="check">✓</div>
+                <div><strong>Strategy + protection</strong><br><span style="color:var(--muted); font-size:13px;">High cash value life insurance + term coverage that fits the season you’re in.</span></div>
+              </div>
+              <div class="li">
+                <div class="check">✓</div>
+                <div><strong>People over products</strong><br><span style="color:var(--muted); font-size:13px;">Solutions built around your life—not a one-size pitch.</span></div>
+              </div>
+            </div>
+
+            <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn" href="#contact">Schedule a Call</a>
+              <a class="btn secondary" href="#high-cash-value">Learn About High Cash Value</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-title fade-in">
+          <div>
+            <h2>FAQ</h2>
+            <p>Clear answers to common questions about high cash value life insurance and term insurance.</p>
+          </div>
+        </div>
+
+        <div class="faq" style="display:grid; gap:12px;">
+          <details class="fade-in">
+            <summary>Is high cash value life insurance a replacement for investing?</summary>
+            <p>
+              Not usually. Think of it as a <strong>liquidity foundation</strong> and a capital-access strategy.
+              Many people still invest separately—this can complement that plan, not replace it.
+            </p>
+          </details>
+
+          <details class="fade-in">
+            <summary>What are the risks or downsides?</summary>
+            <p>
+              Permanent insurance costs more than term, especially early. Results depend on policy design and funding.
+              Policy loans accrue interest and, if unmanaged, can reduce cash value and death benefit and may cause lapse.
+            </p>
+          </details>
+
+          <details class="fade-in">
+            <summary>Can I do both term and high cash value life insurance?</summary>
+            <p>
+              Often yes. Term can cover “maximum protection now,” while a high cash value policy can build long-term liquidity and permanent coverage.
+              The right blend depends on cash flow, goals, and timeline.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="wrap">
+        <div class="section-title fade-in">
+          <div>
+            <h2>Schedule your free consultation</h2>
+            <p>
+              Tell us what you’re trying to solve. We’ll help you decide whether high cash value life insurance, term, or a combination fits best.
+            </p>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card pad fade-in">
+            <div class="mini-title">Quick intake</div>
+
+            <!-- NOTE: This demo form uses mailto. Replace with a real form handler later. -->
+            <form id="intakeForm">
+              <div class="form-row">
+                <div>
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" placeholder="Jane Doe" required />
+                </div>
+                <div>
+                  <label for="email">Email</label>
+                  <input id="email" name="email" type="email" placeholder="jane@email.com" required />
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div>
+                  <label for="phone">Phone (optional)</label>
+                  <input id="phone" name="phone" placeholder="(555) 555-5555" />
+                </div>
+                <div>
+                  <label for="interest">Primary interest</label>
+                  <select id="interest" name="interest" required>
+                    <option value="" selected disabled>Select one</option>
+                    <option>High Cash Value Life Insurance</option>
+                    <option>Term Insurance</option>
+                    <option>Term Conversion Strategy</option>
+                    <option>Existing Policy Review</option>
+                    <option>Business / Key Person Coverage</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label for="message">What are you trying to accomplish?</label>
+                <textarea id="message" name="message" placeholder="Example: I want a liquidity tool for business opportunities + term coverage for my family."></textarea>
+              </div>
+
+              <button class="btn" type="submit">Send & Request Scheduling</button>
+
+              <p style="margin:10px 0 0; color:var(--muted); font-size:12px;">
+                Prefer to book directly?
+                <a href="#" id="calendlyLink" style="font-weight:800; text-decoration:underline;">Add your scheduling link here</a>.
+              </p>
+            </form>
+          </div>
+
+          <div class="fade-in">
+            <div class="callout">
+              <h3>What happens on the call</h3>
+              <p>
+                We’ll review your goals, timeline, and cash-flow. If high cash value life insurance makes sense, we’ll explain
+                the design principles and show sample structures. If term is best, we’ll build a term + conversion roadmap.
+              </p>
+              <div style="display:grid; gap:10px; margin-top:12px;">
+                <div class="li">
+                  <div class="check">1</div>
+                  <div><strong>Protection need</strong><br><span style="color:var(--muted); font-size:13px;">How much coverage and for how long?</span></div>
+                </div>
+                <div class="li">
+                  <div class="check">2</div>
+                  <div><strong>Liquidity goal</strong><br><span style="color:var(--muted); font-size:13px;">What do you want your capital to do?</span></div>
+                </div>
+                <div class="li">
+                  <div class="check">3</div>
+                  <div><strong>Strategy fit</strong><br><span style="color:var(--muted); font-size:13px;">High cash value, term, or a mix—based on your plan.</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card pad" style="margin-top:14px;">
+              <div class="mini-title">Contact</div>
+              <p style="margin:10px 0 0; color:var(--muted); font-size:14px;">
+                Email: <a href="mailto:YOUR_EMAIL@domain.com" style="font-weight:850; text-decoration:underline;">YOUR_EMAIL@domain.com</a><br/>
+                Phone: <a href="tel:+1YOURNUMBER" style="font-weight:850; text-decoration:underline;">(YOUR) NUMBER-HERE</a>
+              </p>
+              <p style="margin:12px 0 0; color:var(--muted); font-size:12px;">
+                Licensing and product availability vary by state/carrier.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <div style="display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+          <div>
+            <strong style="color:var(--text);">Solution400</strong><br/>
+            <span>Educational content only. Not tax or legal advice.</span>
+          </div>
+          <div style="max-width:78ch;">
+            <strong style="color:var(--text);">Disclosures</strong><br/>
+            <span>
+              Loans/withdrawals reduce cash value and death benefit and may create tax consequences.
+              Policy loans accrue interest; unmanaged loans can cause lapse. Guarantees are based on the claims-paying ability
+              of the issuing insurer. Product availability and features vary by state and carrier.
+            </span>
+          </div>
+        </div>
+        <div style="margin-top:14px; opacity:.85;">
+          © <span id="year"></span> Solution400. All rights reserved.
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        const href = a.getAttribute('href');
+        if (!href || href === '#') return;
+        const el = document.querySelector(href);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    const els = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) en.target.classList.add('show');
+      });
+    }, { threshold: 0.12 });
+    els.forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('intakeForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form).entries());
+      const subject = encodeURIComponent("Solution400 Inquiry: " + (data.interest || "General"));
+      const body = encodeURIComponent(
+        `Name: ${data.name || ""}\n` +
+        `Email: ${data.email || ""}\n` +
+        `Phone: ${data.phone || ""}\n` +
+        `Interest: ${data.interest || ""}\n\n` +
+        `Message:\n${data.message || ""}\n`
+      );
+      window.location.href = `mailto:YOUR_EMAIL@domain.com?subject=${subject}&body=${body}`;
+    });
+
+    const calendly = document.getElementById('calendlyLink');
+    calendly.href = "https://calendly.com/YOUR-LINK";
+    calendly.textContent = "Book a time on my calendar";
+  </script>
+</body>
+</html>
